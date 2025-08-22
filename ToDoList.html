@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>✅ To-Do List: بناء الـ Backend مع ElevenLabs + Shopify</title>
+  <style>
+    :root{
+      --blue:#0d6efd;       /* أزرق للبنود غير المنجزة */
+      --gray:#6b7280;       /* رمادي للبنود المنجزة */
+      --bg:#ffffff;
+      --card:#f8fafc;
+      --border:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background:var(--bg);
+      color:#111827;
+      line-height:1.6;
+    }
+    .wrap{
+      max-width:900px;
+      margin:32px auto;
+      padding:0 16px 40px;
+    }
+    h1{
+      font-size:28px;
+      margin:0 0 18px;
+      color:var(--blue);
+    }
+    .group{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:16px;
+      margin:14px 0 18px;
+    }
+    .group-title{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; font-size:18px; color:var(--blue);
+      margin-bottom:10px;
+      user-select:none;
+    }
+    .group-title.done{ color:var(--gray); text-decoration:none; }
+    .group-title input[type="checkbox"]{
+      accent-color:var(--blue);
+      width:18px; height:18px;
+    }
+    .hint{font-size:12px; color:#6b7280; margin-top:-6px; margin-bottom:6px}
+    ul.tasklist{
+      list-style:none;
+      margin:8px 0 0; padding:0 0 0 0;
+    }
+    .task{
+      display:flex; align-items:flex-start; gap:10px;
+      padding:8px 6px; border-radius:8px;
+    }
+    .task:hover{ background:#eef2ff; }
+    .task input[type="checkbox"]{
+      width:18px; height:18px; margin-top:2px;
+      accent-color:var(--blue);
+      flex:0 0 auto;
+    }
+    .task .txt{
+      color:var(--blue);
+      transition:color .15s ease, text-decoration-color .15s ease;
+    }
+    .task.done .txt{
+      color:var(--gray);
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--gray);
+    }
+    /* مستويات التداخل */
+    .tasklist .tasklist{ margin-inline-start:28px; margin-top:0 }
+    /* أزرار بسيطة أعلى الصفحة */
+    .toolbar{
+      display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap
+    }
+    .btn{
+      border:1px solid var(--border);
+      background:#fff; border-radius:8px; padding:8px 12px; cursor:pointer;
+      font-size:14px;
+    }
+    .btn:hover{ background:#f1f5f9 }
+    .note{font-size:12px; color:#64748b}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>✅ To-Do List: بناء الـ Backend مع ElevenLabs + Shopify</h1>
+
+    <div class="toolbar">
+      <button class="btn" id="expandAll">توسيع الكل</button>
+      <button class="btn" id="collapseAll">طيّ الكل</button>
+      <button class="btn" id="reset">تصفير الحالة</button>
+      <span class="note">يُحفظ تقدمك تلقائيًا في المتصفح.</span>
+    </div>
+
+    <!-- 1 -->
+    <section class="group" data-group-id="g1">
+      <label class="group-title" title="يتحوّل للرمادي تلقائيًا عندما تكمّل كل البنود بالأسفل">
+        <input type="checkbox" disabled data-role="group">
+        1) إعداد المفاتيح (Secrets)
+      </label>
+      <ul class="tasklist">
+        <li class="task" data-id="g1.env">
+          <input type="checkbox"><span class="txt">عمل ملف .env</span>
+        </li>
+
+        <li class="group" data-group-id="g1.vars">
+          <label class="group-title">
+            <input type="checkbox" disabled data-role="group">
+            ملء المتغيرات:
+          </label>
+          <ul class="tasklist">
+            <li class="task" data-id="g1.vars.store"><input type="checkbox"><span class="txt">SHOPIFY_STORE</span></li>
+            <li class="task" data-id="g1.vars.admin"><input type="checkbox"><span class="txt">SHOPIFY_ADMIN_TOKEN</span></li>
+            <li class="task" data-id="g1.vars.storefront"><input type="checkbox"><span class="txt">SHOPIFY_STOREFRONT_TOKEN</span></li>
+            <li class="task" data-id="g1.vars.elkey"><input type="checkbox"><span class="txt">ELEVENLABS_API_KEY</span></li>
+            <li class="task" data-id="g1.vars.agent"><input type="checkbox"><span class="txt">ELEVENLABS_AGENT_ID</span></li>
+            <li class="task" data-id="g1.vars.tooltoken"><input type="checkbox"><span class="txt">SERVER_TOOL_TOKEN</span></li>
+            <li class="task" data-id="g1.vars.cors"><input type="checkbox"><span class="txt">ALLOW_ORIGINS</span></li>
+          </ul>
+        </li>
+
+        <li class="task" data-id="g1.elwh"><input type="checkbox"><span class="txt">إضافة ELEVENLABS_WEBHOOK_SECRET (اختياري – لو عايز تتحقق من Webhooks بتاعة ElevenLabs).</span></li>
+        <li class="task" data-id="g1.gemini"><input type="checkbox"><span class="txt">إضافة GEMINI_API_KEY (لو هتستخدم Gemini للذكاء الاصطناعي).</span></li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section class="group" data-group-id="g2">
+      <label class="group-title">
+        <input type="checkbox" disabled data-role="group">
+        2) إعداد الـ Backend (FastAPI)
+      </label>
+      <ul class="tasklist">
+        <li class="task" data-id="g2.main"><input type="checkbox"><span class="txt">تجهيز ملف main.py يقرأ القيم من .env.</span></li>
+        <li class="task" data-id="g2.cors"><input type="checkbox"><span class="txt">تفعيل CORS بالـ ALLOW_ORIGINS.</span></li>
+        <li class="task" data-id="g2.health"><input type="checkbox"><span class="txt">إضافة مسار /health للتأكد إن السيرفر شغال.</span></li>
+        <li class="task" data-id="g2.auth"><input type="checkbox"><span class="txt">إعداد Auth middleware علشان يتأكد من SERVER_TOOL_TOKEN.</span></li>
+
+        <li class="group" data-group-id="g2.tools">
+          <label class="group-title">
+            <input type="checkbox" disabled data-role="group">
+            بناء Endpoints للأدوات (Tools):
+          </label>
+          <ul class="tasklist">
+            <li class="task" data-id="g2.tools.search"><input type="checkbox"><span class="txt">/tools/product_search</span></li>
+            <li class="task" data-id="g2.tools.addcart"><input type="checkbox"><span class="txt">/tools/add_to_cart</span></li>
+            <li class="task" data-id="g2.tools.discounts"><input type="checkbox"><span class="txt">/tools/show_discounts</span></li>
+            <li class="task" data-id="g2.tools.open"><input type="checkbox"><span class="txt">/tools/open_page</span></li>
+            <li class="task" data-id="g2.tools.checkout"><input type="checkbox"><span class="txt">/tools/fill_checkout</span></li>
+          </ul>
+        </li>
+
+        <li class="group" data-group-id="g2.webhooks">
+          <label class="group-title">
+            <input type="checkbox" disabled data-role="group">
+            بناء Endpoints للـ Webhooks:
+          </label>
+          <ul class="tasklist">
+            <li class="task" data-id="g2.webhooks.shopify"><input type="checkbox"><span class="txt">/webhooks/shopify</span></li>
+            <li class="task" data-id="g2.webhooks.el"><input type="checkbox"><span class="txt">/webhooks/elevenlabs</span></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3 -->
+    <section class="group" data-group-id="g3">
+      <label class="group-title">
+        <input type="checkbox" disabled data-role="group">
+        3) الدمج مع Shopify
+      </label>
+      <ul class="tasklist">
+        <li class="task" data-id="g3.products"><input type="checkbox"><span class="txt">استدعاء Products API للبحث والتصفية.</span></li>
+        <li class="task" data-id="g3.cart"><input type="checkbox"><span class="txt">استدعاء Cart/Checkout API لإضافة المنتجات.</span></li>
+        <li class="task" data-id="g3.discounts"><input type="checkbox"><span class="txt">استدعاء Discounts API لجلب الخصومات.</span></li>
+        <li class="task" data-id="g3.scopes"><input type="checkbox"><span class="txt">اختبار صلاحيات الـ Admin API Token (قراءة/كتابة).</span></li>
+      </ul>
+    </section>
+
+    <!-- 4 -->
+    <section class="group" data-group-id="g4">
+      <label class="group-title">
+        <input type="checkbox" disabled data-role="group">
+        4) الدمج مع ElevenLabs
+      </label>
+      <ul class="tasklist">
+        <li class="task" data-id="g4.tool"><input type="checkbox"><span class="txt">تهيئة الـ Server Tool داخل ElevenLabs Dashboard وربطه بالسيرفر بتاعك.</span></li>
+        <li class="task" data-id="g4.header"><input type="checkbox"><span class="txt">تمرير SERVER_TOOL_TOKEN في الـ Headers.</span></li>
+        <li class="task" data-id="g4.agent"><input type="checkbox"><span class="txt">إضافة الـ Tools (Product Search, Checkout، إلخ) داخل الوكيل (Agent).</span></li>
+        <li class="task" data-id="g4.chat"><input type="checkbox"><span class="txt">اختبار محادثة مع الوكيل وتشوف الاستدعاءات بتوصل للسيرفر.</span></li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section class="group" data-group-id="g5">
+      <label class="group-title">
+        <input type="checkbox" disabled data-role="group">
+        5) الأمان (Security)
+      </label>
+      <ul class="tasklist">
+        <li class="task" data-id="g5.https"><input type="checkbox"><span class="txt">التأكد إن السيرفر بيستخدم HTTPS (من خلال الاستضافة أو proxy).</span></li>
+        <li class="task" data-id="g5.cors"><input type="checkbox"><span class="txt">منع أي دومينات غريبة (CORS).</span></li>
+        <li class="task" data-id="g5.secrets"><input type="checkbox"><span class="txt">حفظ الـ Tokens في .env فقط (ما تكتبش حاجة في الكود مباشرة).</span></li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section class="group" data-group-id="g6">
+      <label class="group-title">
+        <input type="checkbox" disabled data-role="group">
+        6) التجربة والاختبار
+      </label>
+      <ul class="tasklist">
+        <li class="task" data-id="g6.search"><input type="checkbox"><span class="txt">تجربة البحث عن منتج → يترد من Shopify.</span></li>
+        <li class="task" data-id="g6.addcart"><input type="checkbox"><span class="txt">تجربة إضافة منتج للسلة → يتحفظ في Shopify Checkout.</span></li>
+        <li class="task" data-id="g6.coupon"><input type="checkbox"><span class="txt">تجربة خصومات → يظهر الكوبون للعميل.</span></li>
+        <li class="task" data-id="g6.wh"><input type="checkbox"><span class="txt">تجربة Webhooks (مثلاً Order Created من Shopify يوصل للسيرفر).</span></li>
+        <li class="task" data-id="g6.e2e"><input type="checkbox"><span class="txt">تجربة محادثة كاملة بالصوت مع الوكيل (End-to-End).</span></li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="group" data-group-id="g7">
+      <label class="group-title">
+        <input type="checkbox" disabled data-role="group">
+        7) الخطوة الجاية بعد الاختبار
+      </label>
+      <ul class="tasklist">
+        <li class="task" data-id="g7.ux"><input type="checkbox"><span class="txt">تحسين تجربة المستخدم (قراءة النصوص بصوت، عرض صور المنتجات في الردود).</span></li>
+        <li class="task" data-id="g7.gemini"><input type="checkbox"><span class="txt">استخدام Gemini API لو حابب تضيف ذكاء إضافي (مثلاً مقارنة منتجات أو تحليل سلوك العميل).</span></li>
+        <li class="task" data-id="g7.deploy"><input type="checkbox"><span class="txt">نشر الكود على استضافة مناسبة (لو GoDaddy Shared مش مناسب، نفكر في VPS أو Docker).</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    (function(){
+      const KEY = "todo-elevenlabs-shopify";
+      const q = (sel, ctx=document) => ctx.querySelector(sel);
+      const qa = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+      function loadState(){
+        try{ return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+        catch(e){ return {}; }
+      }
+      function saveState(state){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+      const state = loadState();
+
+      // Initialize items
+      qa('.task').forEach(li=>{
+        const id = li.dataset.id;
+        const cb = q('input[type="checkbox"]', li);
+        if(state[id] === true){ cb.checked = true; li.classList.add('done'); }
+        cb.addEventListener('change', ()=>{
+          li.classList.toggle('done', cb.checked);
+          state[id] = cb.checked;
+          saveState(state);
+          refreshAllGroups();
+        });
+      });
+
+      function groupDone(groupEl){
+        const children = qa(':scope .tasklist .task input[type="checkbox"]', groupEl);
+        if(children.length === 0) return false;
+        return children.every(c => c.checked);
+      }
+
+      function refreshGroup(groupEl){
+        const title = q(':scope > .group-title', groupEl);
+        const titleCB = q(':scope > .group-title input[data-role="group"]', groupEl);
+        const done = groupDone(groupEl);
+        title.classList.toggle('done', done);
+        if(titleCB){ titleCB.checked = done; }
+      }
+
+      function refreshAllGroups(){
+        // من الداخل للخارج لضمان صحة التحديث
+        qa('.group').reverse().forEach(g => refreshGroup(g));
+      }
+
+      // أول تحديث للمجموعات
+      refreshAllGroups();
+
+      // أدوات مساعدة
+      q('#reset').addEventListener('click', ()=>{
+        if(!confirm('متأكد؟ سيتم تصفير كل العلامات.')) return;
+        qa('.task input[type="checkbox"]').forEach(cb => cb.checked = false);
+        qa('.task').forEach(li => li.classList.remove('done'));
+        Object.keys(state).forEach(k => delete state[k]);
+        saveState(state);
+        refreshAllGroups();
+      });
+
+      q('#expandAll').addEventListener('click', ()=>{
+        qa('.group').forEach(g => g.open = true);
+      });
+      q('#collapseAll').addEventListener('click', ()=>{
+        qa('.group').forEach(g => g.open = false);
+      });
+
+      // دعم طي/توسيع بسيط عبر النقر على العنوان
+      qa('.group-title').forEach(t=>{
+        t.style.cursor = 'pointer';
+        t.addEventListener('click', (e)=>{
+          if(e.target.tagName.toLowerCase() === 'input') return; // تجاهل checkbox المعطّل
+          const group = t.closest('.group');
+          const nested = qa(':scope > .tasklist, :scope > .group', group);
+          nested.forEach(el=>{
+            if(el.style.display === 'none'){ el.style.display = ''; }
+            else{ el.style.display = 'none'; }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
